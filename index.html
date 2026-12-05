@@ -1,61 +1,82 @@
 <!DOCTYPE html>
-<!-- Declare the HTML5 document standard and set the page language to English -->
 <html lang="en">
 <head>
-    <!-- Set the character encoding so text and special symbols display correctly -->
-    <meta charset="UTF-8">
-    <!-- Configure the viewport for responsive display on mobile devices -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Provide a page description for search engines and browser previews -->
-    <meta name="description" content="Welcome to Chengdu, capital of Sichuan: history, spicy cuisine, giant pandas and famous sights in southwest China.">
-    <!-- Set the title displayed in the browser tab -->
-    <title>Home | Welcome to Chengdu</title>
-    <!-- Link to the shared external stylesheet -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cake-Killing Party — Chengdu</title>
+<meta http-equiv="refresh" content="0; url=./Groupwork/">
+<link rel="canonical" href="https://rhea0105.github.io/digtal-service/Groupwork/">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --pink: #E86A8A;
+    --apricot: #F3D9C6;
+    --cocoa: #4A2C2A;
+    --cream: #FFF8F0;
+    --ink: #241F1C;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    padding: 24px;
+  }
+  .card {
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    background: #FFFDFA;
+    border: 1px solid rgba(74, 44, 42, .12);
+    border-radius: 24px;
+    padding: 40px 32px;
+    box-shadow: 0 24px 60px rgba(74, 44, 42, .1);
+  }
+  .dot {
+    width: 46px; height: 46px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #FFF 0 22%, var(--apricot) 23% 100%);
+    border: 3px solid var(--pink);
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    letter-spacing: -.01em;
+  }
+  h1 em { color: var(--pink); font-style: italic; }
+  p { margin: 0 0 22px; color: rgba(36, 31, 28, .68); font-size: 15px; line-height: 1.6; }
+  a.btn {
+    display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 10px 24px rgba(232, 106, 138, .32);
+  }
+  a.btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(232, 106, 138, .4); }
+  .small { margin: 18px 0 0; font-size: 12.5px; color: rgba(36, 31, 28, .45); }
+</style>
 </head>
 <body>
-    <!-- Top navigation bar for links between the three pages -->
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="page2.html">Food</a>
-        <a href="page3.html">Sights</a>
-    </nav>
-
-    <!-- Main content area of the page -->
-    <main>
-        <!-- Main page heading -->
-        <h1>Welcome to Chengdu</h1>
-
-        <!-- City street image; the hero class controls shared image presentation -->
-        <img class="hero" src="street.jpg" alt="An old street in Chengdu with red lanterns" width="390" height="400">
-
-        <!-- Brief introduction to Chengdu and its notable features -->
-        <p>
-            Chengdu is the capital of Sichuan Province in southwest China.
-            It is known for its rich history, spicy cuisine, and as the home of the giant panda.
-        </p>
-
-        <!-- Table showing quick facts about Chengdu -->
-        <table>
-            <!-- Table header describing each column -->
-            <tr>
-                <th>Item</th>
-                <th>Detail</th>
-            </tr>
-            <!-- Chengdu location information -->
-            <tr>
-                <td>Location</td>
-                <td>Southwest China</td>
-            </tr>
-            <!-- Chengdu's notable attractions and specialties -->
-            <tr>
-                <td>Known for</td>
-                <td>Pandas and hot pot</td>
-            </tr>
-        </table>
-
-        <!-- Button-style link to the local food page -->
-        <a class="btn" href="page2.html">See Local Food</a>
-    </main>
+  <main class="card">
+    <div class="dot" aria-hidden="true"></div>
+    <h1>One slice isn't enough — <em>six</em> make it right.</h1>
+    <p>Taking you to the Cake-Killing Party site for Chengdu.</p>
+    <a class="btn" href="./Groupwork/">Enter the site</a>
+    <p class="small">If nothing happens, tap the button above.</p>
+  </main>
+  <script>window.location.replace("./Groupwork/");</script>
 </body>
 </html>
