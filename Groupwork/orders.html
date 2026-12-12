@@ -11,6 +11,12 @@
 </head>
 <body>
 
+<!-- ============================================================
+     Order Square — the browsing page for this week's cake lists.
+     Sections: header/navigation, page head, cake-card grid, summary
+     <table>, past-gathering gallery, footer, detail drawer.
+     Cards open the drawer for details; no sign-up or booking form.
+     ============================================================ -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header ===== -->
@@ -310,6 +316,96 @@
           </article>
 
 </div><!-- /.cake-grid -->
+      </div>
+    </section>
+
+    <!-- ===== Weekly list summary table =====
+         A semantic <table> that compares the six open lists at a glance.
+         <caption> names the table for screen readers; <thead> holds the
+         column headings, <tbody> holds the list rows. Each <th> uses
+         scope="col" so assistive technology knows which column it heads. -->
+    <section class="section" aria-labelledby="summary-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">At a glance</p>
+            <h2 id="summary-title">This week’s lists in numbers</h2>
+            <p class="lede">Whole-cake price, price per head, cut-off time and takeaway rule for every list. The cards above carry the photos and seat progress.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="price-table">
+            <caption>Summary of the six cake lists open this week</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cake</th>
+                <th scope="col">Flavour</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Whole cake</th>
+                <th scope="col">Per head</th>
+                <th scope="col">Cut-off</th>
+                <th scope="col">Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Strawberry Cream Cloud</td>
+                <td>Strawberry</td>
+                <td>Café Miette · Yulin</td>
+                <td>¥298</td>
+                <td>¥50</td>
+                <td>Sat 12:00</td>
+                <td>Allowed</td>
+              </tr>
+              <tr>
+                <td>Uji Matcha Gateau</td>
+                <td>Matcha</td>
+                <td>Kumo · Jianshe Road</td>
+                <td>¥336</td>
+                <td>¥56</td>
+                <td>Sun 11:00</td>
+                <td>Allowed</td>
+              </tr>
+              <tr>
+                <td>Taro Mille-Crêpe</td>
+                <td>Taro</td>
+                <td>Paper Crane · Chunxi Road</td>
+                <td>¥258</td>
+                <td>¥43</td>
+                <td>Sat 16:00</td>
+                <td>Dine-in only</td>
+              </tr>
+              <tr>
+                <td>Dark Cherry Chocolate</td>
+                <td>Chocolate</td>
+                <td>Basque &amp; Co. · Taikoo Li</td>
+                <td>¥368</td>
+                <td>¥61</td>
+                <td>Sun 13:30</td>
+                <td>Allowed</td>
+              </tr>
+              <tr>
+                <td>Peach Oolong Chiffon</td>
+                <td>Peach</td>
+                <td>Paper Crane · Chunxi Road</td>
+                <td>¥268</td>
+                <td>¥45</td>
+                <td>Fri 17:00</td>
+                <td>Allowed</td>
+              </tr>
+              <tr>
+                <td>Pistachio Raspberry</td>
+                <td>Pistachio</td>
+                <td>Kumo · Jianshe Road</td>
+                <td>¥358</td>
+                <td>¥60</td>
+                <td>Sun 08:30</td>
+                <td>Allowed · nuts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 

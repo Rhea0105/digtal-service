@@ -129,7 +129,7 @@
     if (badge) {
       badge.textContent = s.left > 0
         ? s.left + " " + seatWord(s.left) + " left"
-        : "Full · waitlist";
+        : "Full";
     }
   }
 
@@ -191,7 +191,7 @@
     set("drawer-aa", money(data.whole) + " whole cake ÷ " + s.seats +
       " seats = " + money(data.price) + " each. Drinks are separate.");
     set("drawer-perhead", money(data.price));
-    set("drawer-badge", s.left > 0 ? s.left + " " + seatWord(s.left) + " left" : "Full · waitlist");
+    set("drawer-badge", s.left > 0 ? s.left + " " + seatWord(s.left) + " left" : "Full");
 
     setSeatLine(s);
   }
@@ -203,7 +203,7 @@
     }
     var badge = $("#drawer-badge");
     if (badge) {
-      badge.textContent = s.left > 0 ? s.left + " " + seatWord(s.left) + " left" : "Full · waitlist";
+      badge.textContent = s.left > 0 ? s.left + " " + seatWord(s.left) + " left" : "Full";
     }
   }
 

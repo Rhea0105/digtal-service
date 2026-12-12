@@ -689,7 +689,7 @@ ul, ol { margin: 0; padding: 0; }
 .page-head h1 { margin: 14px 0 16px; max-width: 16ch; }
 .page-head .lede { max-width: 56ch; }
 
-/* ---------- 14. List head + form fields ---------- */
+/* ---------- 14. List head ---------- */
 .result-bar {
   display: flex;
   align-items: center;
@@ -697,56 +697,6 @@ ul, ol { margin: 0; padding: 0; }
   gap: 16px;
   margin: 38px 0 18px;
 }
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 148px;
-}
-
-.field > span {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  background: #fff;
-  font-size: 14px;
-  color: var(--ink);
-  transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
-}
-
-.field input:hover,
-.field select:hover,
-.field textarea:hover { border-color: var(--cocoa); }
-
-.field textarea { min-height: 108px; resize: vertical; }
-
-.field--select { position: relative; }
-.field--select::after {
-  content: "";
-  position: absolute;
-  right: 15px;
-  bottom: 18px;
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid var(--cocoa);
-  border-bottom: 1.5px solid var(--cocoa);
-  transform: rotate(45deg);
-  opacity: .55;
-  pointer-events: none;
-}
-.field--select select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; }
 
 .result-count {
   margin: 0;
@@ -758,6 +708,53 @@ ul, ol { margin: 0; padding: 0; }
 .result-count strong { color: var(--cocoa); font-weight: 600; }
 
 .result-hint { font-size: 12px; color: var(--muted); }
+
+/* ---------- 15b. Summary table ----------
+   Semantic <table> for the weekly list overview. The wrapper allows the
+   table to scroll horizontally on narrow screens instead of crushing cells. */
+.table-wrap { overflow-x: auto; }
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.price-table caption {
+  caption-side: top;
+  text-align: left;
+  margin-bottom: 10px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cocoa);
+  opacity: .7;
+}
+
+.price-table th,
+.price-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.price-table td:last-child,
+.price-table th:last-child { white-space: normal; }
+
+.price-table thead th {
+  background: var(--apricot);
+  color: var(--cocoa);
+  font-weight: 600;
+}
+
+.price-table tbody td { color: var(--ink); }
+.price-table tbody tr:last-child td { border-bottom: 0; }
+.price-table td:nth-child(5) { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--cocoa); }
 
 /* ---------- 16. Gallery ---------- */
 .gallery {
