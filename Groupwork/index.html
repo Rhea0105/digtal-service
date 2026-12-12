@@ -47,10 +47,6 @@
               See this week’s cake lists
               <span class="cn" lang="zh-CN">看本周蛋糕局</span>
             </a>
-            <button class="btn btn-ghost" type="button" data-open-list>
-              Open a cake list
-              <span class="cn" lang="zh-CN">开一个局</span>
-            </button>
           </div>
 
           <p class="hero-note">6 lists open in Chengdu this week · 13 seats left</p>
@@ -137,7 +133,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
                 </ul>
                 <div class="card-foot">
-                  <span>View details &amp; sign up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -180,7 +176,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
                 </ul>
                 <div class="card-foot">
-                  <span>View details &amp; sign up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -223,7 +219,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Dine-in only</li>
                 </ul>
                 <div class="card-foot">
-                  <span>View details &amp; sign up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -254,9 +250,9 @@
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">02</span>
-            <h3>Claim a seat</h3>
-            <p>Sign up with your name and any allergies. You pay at the café on the day — no deposit, no booking fee.</p>
-            <p class="cn-note" lang="zh-CN">报个名，到店付款</p>
+            <h3>Check the table</h3>
+            <p>Every card shows the seats left, the price per head, the venue and any allergens. You pay at the café on the day — no deposit, no booking fee.</p>
+            <p class="cn-note" lang="zh-CN">看清位置与价格，到店付款</p>
           </li>
           <li class="step">
             <span class="step-num" aria-hidden="true">03</span>
@@ -356,65 +352,6 @@
       <p>Site by Tang Ruiqi, Ding Xinya &amp; Yang Miqi</p>
     </div>
   </footer>
-
-  <!-- ===== Open a list dialog ===== -->
-  <dialog class="modal" id="list-dialog" aria-labelledby="list-dialog-title">
-    <button class="modal-close" type="button" data-close-dialog aria-label="Close">×</button>
-    <form class="modal-inner" data-fake-form data-toast="Request received — we’ll confirm within 24 hours. 已提交，24 小时内确认">
-      <p class="eyebrow">Open a list · <span lang="zh-CN">开个局</span></p>
-      <h2 id="list-dialog-title">Start a cake list</h2>
-      <p class="modal-sub">Tell us the cake and the café. We confirm the table within 24 hours — no deposit needed.</p>
-
-      <div class="form-grid">
-        <label class="field field--full">
-          <span>Cake you want</span>
-          <input type="text" name="cake" required placeholder="e.g. Strawberry cream cloud">
-        </label>
-
-        <label class="field field--select">
-          <span>Seats</span>
-          <select name="seats" required>
-            <option>6</option>
-            <option>4</option>
-            <option>8</option>
-          </select>
-        </label>
-
-        <label class="field">
-          <span>Café you have in mind</span>
-          <input type="text" name="venue" placeholder="Optional — we can find one">
-        </label>
-
-        <label class="field">
-          <span>Preferred day</span>
-          <input type="date" name="day">
-        </label>
-
-        <label class="field">
-          <span>Your name</span>
-          <input type="text" name="name" required autocomplete="name">
-        </label>
-
-        <label class="field">
-          <span>WeChat or phone</span>
-          <input type="text" name="contact" required autocomplete="tel">
-        </label>
-      </div>
-
-      <p class="fine">We only open a list with a partner café and a confirmed bake. <span lang="zh-CN">只开有门店、有现货的局。</span></p>
-
-      <button class="btn btn-primary" type="submit">
-        Send request
-        <span class="cn" lang="zh-CN">提交</span>
-      </button>
-
-      <div class="form-success" hidden>
-        <p class="eyebrow">Request sent</p>
-        <h3>We’ll write back within a day.</h3>
-        <p>Your list is queued for a partner café. Keep an eye on WeChat — we confirm seats, time and the per-head price before anything goes live.</p>
-      </div>
-    </form>
-  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

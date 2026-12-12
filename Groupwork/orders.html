@@ -39,7 +39,7 @@
       <div class="wrap">
         <p class="eyebrow">Order Square · Week 48 · 27–29 Nov</p>
         <h1>Cake lists, open for seats.</h1>
-        <p class="lede">Every card is a real list: one whole cake, one café table, six seats and one price per head. Open the details, claim a seat.</p>
+        <p class="lede">Every card is a real list: one whole cake, one café table, six seats and one price per head. Open the details to check seats, price and venue.</p>
       </div>
     </section>
 
@@ -49,7 +49,7 @@
         <h2 class="visually-hidden" id="grid-title">Cake lists this week</h2>
 
         <div class="result-bar">
-          <p class="result-count" id="result-count" aria-live="polite"><strong>6</strong> cake lists in Chengdu · <strong>13</strong> seats left</p>
+          <p class="result-count" id="result-count" aria-live="polite"><strong>6</strong> cake lists · <strong>13</strong> seats left</p>
           <span class="result-hint">Prices are per head · drinks separate</span>
         </div>
 
@@ -92,7 +92,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
                 </ul>
                 <div class="card-foot">
-                  <span>Details &amp; sign-up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -134,7 +134,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
                 </ul>
                 <div class="card-foot">
-                  <span>Details &amp; sign-up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -176,7 +176,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Dine-in only</li>
                 </ul>
                 <div class="card-foot">
-                  <span>Details &amp; sign-up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -218,7 +218,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
                 </ul>
                 <div class="card-foot">
-                  <span>Details &amp; sign-up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -260,7 +260,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
                 </ul>
                 <div class="card-foot">
-                  <span>Details &amp; sign-up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -302,7 +302,7 @@
                   <li><span class="dot" aria-hidden="true"></span>Takeaway allowed · contains nuts</li>
                 </ul>
                 <div class="card-foot">
-                  <span>Details &amp; sign-up</span>
+                  <span>View details</span>
                   <span class="arrow" aria-hidden="true">→</span>
                 </div>
               </div>
@@ -449,7 +449,7 @@
             <dd id="drawer-when">Sat 15:00–17:30</dd>
           </div>
           <div>
-            <dt>Sign-up closes</dt>
+            <dt>Cut-off time</dt>
             <dd id="drawer-cutoff">Sat 12:00</dd>
           </div>
           <div>
@@ -467,57 +467,10 @@
           <p class="aa-price"><span id="drawer-perhead">¥50</span><small>per head</small></p>
         </div>
 
-        <div class="drawer-actions">
-          <button class="btn btn-primary" type="button" id="drawer-signup">Sign up · <span lang="zh-CN">报名</span></button>
-          <button class="link-btn" type="button" id="drawer-cancel" hidden>Cancel my seat · <span lang="zh-CN">取消报名</span></button>
-        </div>
-
-        <p class="status" id="drawer-status"></p>
-
         <button class="link-btn" type="button" id="drawer-share">Share this list · <span lang="zh-CN">分享</span></button>
 
         <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
       </div>
-    </div>
-  </dialog>
-
-  <!-- ===== Sign-up dialog ===== -->
-  <dialog class="modal" id="signup-dialog" aria-labelledby="signup-title">
-    <div class="modal-inner">
-      <button class="modal-close" type="button" data-close-dialog aria-label="Close sign-up">
-        <span aria-hidden="true">✕</span>
-      </button>
-
-      <p class="eyebrow">Claim a seat</p>
-      <h2 id="signup-title">One seat, one slice.</h2>
-      <p class="modal-sub" id="signup-sub">Strawberry Cream Cloud · Sat 15:00–17:30 · Café Miette · Yulin</p>
-      <p class="modal-price">You pay <strong id="signup-price">¥50</strong> at the café on the day.</p>
-
-      <form id="signup-form">
-        <label class="field">
-          <span>Your name</span>
-          <input type="text" id="signup-name" name="name" required autocomplete="name">
-        </label>
-
-        <label class="field">
-          <span>WeChat or phone</span>
-          <input type="text" name="contact" required autocomplete="tel">
-        </label>
-
-        <label class="field">
-          <span>Anything the table should know</span>
-          <input type="text" name="notes" placeholder="Optional — allergies, running late">
-        </label>
-
-        <label class="check">
-          <input type="checkbox" name="agree" required>
-          <span>I’ll turn up before the cut-off. <span lang="zh-CN">按时到场，否则位置放出。</span></span>
-        </label>
-
-        <p class="error" id="signup-error" hidden></p>
-
-        <button class="btn btn-primary" type="submit">Confirm my seat</button>
-      </form>
     </div>
   </dialog>
 
