@@ -14,8 +14,9 @@
 <!-- ============================================================
      Order Square — the browsing page for this week's cake lists.
      Sections: header/navigation, page head, cake-card grid, summary
-     <table>, past-gathering gallery, footer, detail drawer.
-     Cards open the drawer for details; no sign-up or booking form.
+     <table>, past-gathering gallery and footer.
+     Each card is a <details> block: it expands with plain HTML/CSS,
+     so the page works without any JavaScript.
      ============================================================ -->
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -45,7 +46,7 @@
       <div class="wrap">
         <p class="eyebrow">Order Square · Week 48 · 27–29 Nov</p>
         <h1>Cake lists, open for seats.</h1>
-        <p class="lede">Every card is a real list: one whole cake, one café table, six seats and one price per head. Open the details to check seats, price and venue.</p>
+        <p class="lede">Every card is a real list: one whole cake, one café table, six seats and one price per head. Open a card to check seats, price and venue.</p>
       </div>
     </section>
 
@@ -54,268 +55,370 @@
       <div class="wrap">
         <h2 class="visually-hidden" id="grid-title">Cake lists this week</h2>
 
+        <!-- Static summary count: no script counts the cards, so this is written by hand. -->
         <div class="result-bar">
-          <p class="result-count" id="result-count" aria-live="polite"><strong>6</strong> cake lists · <strong>13</strong> seats left</p>
+          <p class="result-count" aria-live="polite"><strong>6</strong> cake lists · <strong>13</strong> seats left</p>
           <span class="result-hint">Prices are per head · drinks separate</span>
         </div>
 
-        <div class="cake-grid" id="cake-grid">
+        <div class="cake-grid">
 
-          <!-- ===== Chengdu ===== -->
+          <!-- Card 1: Strawberry Cream Cloud -->
+          <article class="cake-card">
+            <details>
+              <summary class="card-link">
+                <div class="card-media">
+                  <img src="assets/img/cake-strawberry.jpg" width="900" height="900" loading="lazy"
+                       alt="Strawberry cream layer cake on a pale plate, decorated with strawberries and small pink flowers.">
+                  <span class="seats-badge">2 seats left</span>
+                </div>
+                <div class="card-body">
+                  <p class="card-brand">Miette Pâtisserie · Chengdu</p>
+                  <h3 class="card-title">Strawberry Cream Cloud</h3>
+                  <p class="card-sub">Strawberry · 6-inch · serves 6</p>
+                  <div class="card-price-row">
+                    <span class="price">¥50 <small>/ head</small></span>
+                    <span class="ring" role="img" aria-label="4 of 6 seats taken">
+                      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
+                        <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
+                                stroke-dasharray="100.5" stroke-dashoffset="33.5" transform="rotate(-90 20 20)"></circle>
+                      </svg>
+                      <span class="ring-num">4/6</span>
+                    </span>
+                  </div>
+                  <ul class="card-meta">
+                    <li><span class="dot" aria-hidden="true"></span>Café Miette · Yulin · 0.4 km</li>
+                    <li><span class="dot" aria-hidden="true"></span>Sat 15:00–17:30 · cut-off 12:00</li>
+                    <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
+                  </ul>
+                  <div class="card-foot">
+                    <span>View details</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </div>
+                </div>
+              </summary>
 
-          <article class="cake-card"
-            data-id="cd-strawberry" data-city="Chengdu" data-flavour="Strawberry"
-            data-price="50" data-day="sat" data-takeaway="yes" data-seats="6" data-taken="4"
-            data-name="Strawberry Cream Cloud" data-brand="Miette Pâtisserie"
-            data-venue="Café Miette · Yulin" data-distance="0.4 km"
-            data-when="Sat 15:00–17:30" data-cutoff="Sat 12:00" data-whole="298"
-            data-allergens="Milk, egg, wheat"
-            data-note="Vanilla chiffon, fresh cream and Chengdu strawberries, assembled the morning of the meet-up.">
-            <a class="card-link" href="orders.html?cake=cd-strawberry">
-              <div class="card-media">
-                <img src="assets/img/cake-strawberry.jpg" width="900" height="900" loading="lazy"
-                     alt="Strawberry cream layer cake on a pale plate, decorated with strawberries and small pink flowers.">
-                <span class="seats-badge">2 seats left</span>
-              </div>
-              <div class="card-body">
-                <p class="card-brand">Miette Pâtisserie · Chengdu</p>
-                <h3 class="card-title">Strawberry Cream Cloud</h3>
-                <p class="card-sub">Strawberry · 6-inch · serves 6</p>
-                <div class="card-price-row">
-                  <span class="price">¥50 <small>/ head</small></span>
-                  <span class="ring" role="img" aria-label="4 of 6 seats taken">
-                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                      <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
-                      <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
-                              stroke-dasharray="100.5" stroke-dashoffset="33.5" transform="rotate(-90 20 20)"></circle>
-                    </svg>
-                    <span class="ring-num">4/6</span>
-                  </span>
+              <!-- Detail block revealed when the <details> is open. -->
+              <div class="card-detail">
+                <p class="card-note">Vanilla chiffon, fresh cream and Chengdu strawberries, assembled the morning of the meet-up.</p>
+                <dl class="detail-list">
+                  <div><dt>Flavour</dt><dd>Strawberry · serves 6</dd></div>
+                  <div><dt>Allergens</dt><dd>Milk, egg, wheat</dd></div>
+                  <div><dt>Where</dt><dd>Café Miette · Yulin · 0.4 km</dd></div>
+                  <div><dt>When</dt><dd>Sat 15:00–17:30</dd></div>
+                  <div><dt>Cut-off time</dt><dd>Sat 12:00</dd></div>
+                  <div><dt>Takeaway</dt><dd>Allowed — boxes at the café</dd></div>
+                </dl>
+                <div class="aa-box">
+                  <div>
+                    <p class="eyebrow">AA split · 均摊</p>
+                    <p>¥298 whole cake ÷ 6 seats = ¥50 each. Drinks are separate.</p>
+                    <p class="seat-line">4/6 taken · 2 left</p>
+                  </div>
+                  <p class="aa-price">¥50<small>per head</small></p>
                 </div>
-                <ul class="card-meta">
-                  <li><span class="dot" aria-hidden="true"></span>Café Miette · Yulin · 0.4 km</li>
-                  <li><span class="dot" aria-hidden="true"></span>Sat 15:00–17:30 · cut-off 12:00</li>
-                  <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
-                </ul>
-                <div class="card-foot">
-                  <span>View details</span>
-                  <span class="arrow" aria-hidden="true">→</span>
-                </div>
+                <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
               </div>
-            </a>
+            </details>
           </article>
 
-          <article class="cake-card"
-            data-id="cd-matcha" data-city="Chengdu" data-flavour="Matcha"
-            data-price="56" data-day="sun" data-takeaway="yes" data-seats="6" data-taken="5"
-            data-name="Uji Matcha Gateau" data-brand="Kumo Bakehouse"
-            data-venue="Kumo · Jianshe Road" data-distance="1.2 km"
-            data-when="Sun 14:00–16:00" data-cutoff="Sun 11:00" data-whole="336"
-            data-allergens="Milk, egg, wheat"
-            data-note="Ceremonial-grade matcha, lightly sweetened cream and a dusting of powder on top.">
-            <a class="card-link" href="orders.html?cake=cd-matcha">
-              <div class="card-media">
-                <img src="assets/img/cake-matcha.jpg" width="900" height="900" loading="lazy"
-                     alt="Matcha gateau with pale green cream layers and a light dusting of matcha powder, on a cream plate.">
-                <span class="seats-badge">1 seat left</span>
-              </div>
-              <div class="card-body">
-                <p class="card-brand">Kumo Bakehouse · Chengdu</p>
-                <h3 class="card-title">Uji Matcha Gateau</h3>
-                <p class="card-sub">Matcha · 6-inch · serves 6</p>
-                <div class="card-price-row">
-                  <span class="price">¥56 <small>/ head</small></span>
-                  <span class="ring" role="img" aria-label="5 of 6 seats taken">
-                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                      <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
-                      <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
-                              stroke-dasharray="100.5" stroke-dashoffset="16.8" transform="rotate(-90 20 20)"></circle>
-                    </svg>
-                    <span class="ring-num">5/6</span>
-                  </span>
+          <!-- Card 2: Uji Matcha Gateau -->
+          <article class="cake-card">
+            <details>
+              <summary class="card-link">
+                <div class="card-media">
+                  <img src="assets/img/cake-matcha.jpg" width="900" height="900" loading="lazy"
+                       alt="Matcha gateau with pale green cream layers and a light dusting of matcha powder, on a cream plate.">
+                  <span class="seats-badge">1 seat left</span>
                 </div>
-                <ul class="card-meta">
-                  <li><span class="dot" aria-hidden="true"></span>Kumo · Jianshe Road · 1.2 km</li>
-                  <li><span class="dot" aria-hidden="true"></span>Sun 14:00–16:00 · cut-off 11:00</li>
-                  <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
-                </ul>
-                <div class="card-foot">
-                  <span>View details</span>
-                  <span class="arrow" aria-hidden="true">→</span>
+                <div class="card-body">
+                  <p class="card-brand">Kumo Bakehouse · Chengdu</p>
+                  <h3 class="card-title">Uji Matcha Gateau</h3>
+                  <p class="card-sub">Matcha · 6-inch · serves 6</p>
+                  <div class="card-price-row">
+                    <span class="price">¥56 <small>/ head</small></span>
+                    <span class="ring" role="img" aria-label="5 of 6 seats taken">
+                      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
+                        <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
+                                stroke-dasharray="100.5" stroke-dashoffset="16.8" transform="rotate(-90 20 20)"></circle>
+                      </svg>
+                      <span class="ring-num">5/6</span>
+                    </span>
+                  </div>
+                  <ul class="card-meta">
+                    <li><span class="dot" aria-hidden="true"></span>Kumo · Jianshe Road · 1.2 km</li>
+                    <li><span class="dot" aria-hidden="true"></span>Sun 14:00–16:00 · cut-off 11:00</li>
+                    <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
+                  </ul>
+                  <div class="card-foot">
+                    <span>View details</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </div>
                 </div>
+              </summary>
+
+              <div class="card-detail">
+                <p class="card-note">Ceremonial-grade matcha, lightly sweetened cream and a dusting of powder on top.</p>
+                <dl class="detail-list">
+                  <div><dt>Flavour</dt><dd>Matcha · serves 6</dd></div>
+                  <div><dt>Allergens</dt><dd>Milk, egg, wheat</dd></div>
+                  <div><dt>Where</dt><dd>Kumo · Jianshe Road · 1.2 km</dd></div>
+                  <div><dt>When</dt><dd>Sun 14:00–16:00</dd></div>
+                  <div><dt>Cut-off time</dt><dd>Sun 11:00</dd></div>
+                  <div><dt>Takeaway</dt><dd>Allowed — boxes at the café</dd></div>
+                </dl>
+                <div class="aa-box">
+                  <div>
+                    <p class="eyebrow">AA split · 均摊</p>
+                    <p>¥336 whole cake ÷ 6 seats = ¥56 each. Drinks are separate.</p>
+                    <p class="seat-line">5/6 taken · 1 left</p>
+                  </div>
+                  <p class="aa-price">¥56<small>per head</small></p>
+                </div>
+                <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
               </div>
-            </a>
+            </details>
           </article>
 
-          <article class="cake-card"
-            data-id="cd-taro" data-city="Chengdu" data-flavour="Taro"
-            data-price="43" data-day="sat" data-takeaway="no" data-seats="6" data-taken="3"
-            data-name="Taro Mille-Crêpe" data-brand="Paper Crane"
-            data-venue="Paper Crane · Chunxi Road" data-distance="2.0 km"
-            data-when="Sat 19:00–21:00" data-cutoff="Sat 16:00" data-whole="258"
-            data-allergens="Milk, egg, wheat"
-            data-note="Twenty thin crêpe layers with steamed taro cream. Dine-in only — it does not travel well.">
-            <a class="card-link" href="orders.html?cake=cd-taro">
-              <div class="card-media">
-                <img src="assets/img/cake-taro.jpg" width="900" height="900" loading="lazy"
-                     alt="Taro mille-crêpe cake with many thin pale purple layers visible at the cut edge, on a cream plate.">
-                <span class="seats-badge">3 seats left</span>
-              </div>
-              <div class="card-body">
-                <p class="card-brand">Paper Crane · Chengdu</p>
-                <h3 class="card-title">Taro Mille-Crêpe</h3>
-                <p class="card-sub">Taro · 20 layers · serves 6</p>
-                <div class="card-price-row">
-                  <span class="price">¥43 <small>/ head</small></span>
-                  <span class="ring" role="img" aria-label="3 of 6 seats taken">
-                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                      <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
-                      <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
-                              stroke-dasharray="100.5" stroke-dashoffset="50.3" transform="rotate(-90 20 20)"></circle>
-                    </svg>
-                    <span class="ring-num">3/6</span>
-                  </span>
+          <!-- Card 3: Taro Mille-Crêpe -->
+          <article class="cake-card">
+            <details>
+              <summary class="card-link">
+                <div class="card-media">
+                  <img src="assets/img/cake-taro.jpg" width="900" height="900" loading="lazy"
+                       alt="Taro mille-crêpe cake with many thin pale purple layers visible at the cut edge, on a cream plate.">
+                  <span class="seats-badge">3 seats left</span>
                 </div>
-                <ul class="card-meta">
-                  <li><span class="dot" aria-hidden="true"></span>Paper Crane · Chunxi Road · 2.0 km</li>
-                  <li><span class="dot" aria-hidden="true"></span>Sat 19:00–21:00 · cut-off 16:00</li>
-                  <li><span class="dot" aria-hidden="true"></span>Dine-in only</li>
-                </ul>
-                <div class="card-foot">
-                  <span>View details</span>
-                  <span class="arrow" aria-hidden="true">→</span>
+                <div class="card-body">
+                  <p class="card-brand">Paper Crane · Chengdu</p>
+                  <h3 class="card-title">Taro Mille-Crêpe</h3>
+                  <p class="card-sub">Taro · 20 layers · serves 6</p>
+                  <div class="card-price-row">
+                    <span class="price">¥43 <small>/ head</small></span>
+                    <span class="ring" role="img" aria-label="3 of 6 seats taken">
+                      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
+                        <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
+                                stroke-dasharray="100.5" stroke-dashoffset="50.3" transform="rotate(-90 20 20)"></circle>
+                      </svg>
+                      <span class="ring-num">3/6</span>
+                    </span>
+                  </div>
+                  <ul class="card-meta">
+                    <li><span class="dot" aria-hidden="true"></span>Paper Crane · Chunxi Road · 2.0 km</li>
+                    <li><span class="dot" aria-hidden="true"></span>Sat 19:00–21:00 · cut-off 16:00</li>
+                    <li><span class="dot" aria-hidden="true"></span>Dine-in only</li>
+                  </ul>
+                  <div class="card-foot">
+                    <span>View details</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </div>
                 </div>
+              </summary>
+
+              <div class="card-detail">
+                <p class="card-note">Twenty thin crêpe layers with steamed taro cream. Dine-in only — it does not travel well.</p>
+                <dl class="detail-list">
+                  <div><dt>Flavour</dt><dd>Taro · serves 6</dd></div>
+                  <div><dt>Allergens</dt><dd>Milk, egg, wheat</dd></div>
+                  <div><dt>Where</dt><dd>Paper Crane · Chunxi Road · 2.0 km</dd></div>
+                  <div><dt>When</dt><dd>Sat 19:00–21:00</dd></div>
+                  <div><dt>Cut-off time</dt><dd>Sat 16:00</dd></div>
+                  <div><dt>Takeaway</dt><dd>Dine-in only</dd></div>
+                </dl>
+                <div class="aa-box">
+                  <div>
+                    <p class="eyebrow">AA split · 均摊</p>
+                    <p>¥258 whole cake ÷ 6 seats = ¥43 each. Drinks are separate.</p>
+                    <p class="seat-line">3/6 taken · 3 left</p>
+                  </div>
+                  <p class="aa-price">¥43<small>per head</small></p>
+                </div>
+                <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
               </div>
-            </a>
+            </details>
           </article>
 
-          <article class="cake-card"
-            data-id="cd-chocolate" data-city="Chengdu" data-flavour="Chocolate"
-            data-price="61" data-day="sun" data-takeaway="yes" data-seats="6" data-taken="4"
-            data-name="Dark Cherry Chocolate" data-brand="Basque &amp; Co."
-            data-venue="Basque &amp; Co. · Taikoo Li" data-distance="2.6 km"
-            data-when="Sun 16:30–18:30" data-cutoff="Sun 13:30" data-whole="368"
-            data-allergens="Milk, egg, wheat, soy"
-            data-note="70% cocoa sponge, sour cherries and a soft ganache. The darkest cake on the square.">
-            <a class="card-link" href="orders.html?cake=cd-chocolate">
-              <div class="card-media">
-                <img src="assets/img/cake-chocolate.jpg" width="900" height="900" loading="lazy"
-                     alt="Dark chocolate layer cake topped with glossy dark cherries, one slice cut out, on a pale stand.">
-                <span class="seats-badge">2 seats left</span>
-              </div>
-              <div class="card-body">
-                <p class="card-brand">Basque &amp; Co. · Chengdu</p>
-                <h3 class="card-title">Dark Cherry Chocolate</h3>
-                <p class="card-sub">Chocolate · 6-inch · serves 6</p>
-                <div class="card-price-row">
-                  <span class="price">¥61 <small>/ head</small></span>
-                  <span class="ring" role="img" aria-label="4 of 6 seats taken">
-                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                      <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
-                      <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
-                              stroke-dasharray="100.5" stroke-dashoffset="33.5" transform="rotate(-90 20 20)"></circle>
-                    </svg>
-                    <span class="ring-num">4/6</span>
-                  </span>
+          <!-- Card 4: Dark Cherry Chocolate -->
+          <article class="cake-card">
+            <details>
+              <summary class="card-link">
+                <div class="card-media">
+                  <img src="assets/img/cake-chocolate.jpg" width="900" height="900" loading="lazy"
+                       alt="Dark chocolate layer cake topped with glossy dark cherries, one slice cut out, on a pale stand.">
+                  <span class="seats-badge">2 seats left</span>
                 </div>
-                <ul class="card-meta">
-                  <li><span class="dot" aria-hidden="true"></span>Basque &amp; Co. · Taikoo Li · 2.6 km</li>
-                  <li><span class="dot" aria-hidden="true"></span>Sun 16:30–18:30 · cut-off 13:30</li>
-                  <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
-                </ul>
-                <div class="card-foot">
-                  <span>View details</span>
-                  <span class="arrow" aria-hidden="true">→</span>
+                <div class="card-body">
+                  <p class="card-brand">Basque &amp; Co. · Chengdu</p>
+                  <h3 class="card-title">Dark Cherry Chocolate</h3>
+                  <p class="card-sub">Chocolate · 6-inch · serves 6</p>
+                  <div class="card-price-row">
+                    <span class="price">¥61 <small>/ head</small></span>
+                    <span class="ring" role="img" aria-label="4 of 6 seats taken">
+                      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
+                        <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
+                                stroke-dasharray="100.5" stroke-dashoffset="33.5" transform="rotate(-90 20 20)"></circle>
+                      </svg>
+                      <span class="ring-num">4/6</span>
+                    </span>
+                  </div>
+                  <ul class="card-meta">
+                    <li><span class="dot" aria-hidden="true"></span>Basque &amp; Co. · Taikoo Li · 2.6 km</li>
+                    <li><span class="dot" aria-hidden="true"></span>Sun 16:30–18:30 · cut-off 13:30</li>
+                    <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
+                  </ul>
+                  <div class="card-foot">
+                    <span>View details</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </div>
                 </div>
+              </summary>
+
+              <div class="card-detail">
+                <p class="card-note">70% cocoa sponge, sour cherries and a soft ganache. The darkest cake on the square.</p>
+                <dl class="detail-list">
+                  <div><dt>Flavour</dt><dd>Chocolate · serves 6</dd></div>
+                  <div><dt>Allergens</dt><dd>Milk, egg, wheat, soy</dd></div>
+                  <div><dt>Where</dt><dd>Basque &amp; Co. · Taikoo Li · 2.6 km</dd></div>
+                  <div><dt>When</dt><dd>Sun 16:30–18:30</dd></div>
+                  <div><dt>Cut-off time</dt><dd>Sun 13:30</dd></div>
+                  <div><dt>Takeaway</dt><dd>Allowed — boxes at the café</dd></div>
+                </dl>
+                <div class="aa-box">
+                  <div>
+                    <p class="eyebrow">AA split · 均摊</p>
+                    <p>¥368 whole cake ÷ 6 seats = ¥61 each. Drinks are separate.</p>
+                    <p class="seat-line">4/6 taken · 2 left</p>
+                  </div>
+                  <p class="aa-price">¥61<small>per head</small></p>
+                </div>
+                <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
               </div>
-            </a>
+            </details>
           </article>
 
-          <article class="cake-card"
-            data-id="cd-peach" data-city="Chengdu" data-flavour="Peach"
-            data-price="45" data-day="fri" data-takeaway="yes" data-seats="6" data-taken="2"
-            data-name="Peach Oolong Chiffon" data-brand="Paper Crane"
-            data-venue="Paper Crane · Chunxi Road" data-distance="2.0 km"
-            data-when="Fri 20:00–22:00" data-cutoff="Fri 17:00" data-whole="268"
-            data-allergens="Milk, egg, wheat"
-            data-note="White peach compote folded into oolong chiffon. Very light, very easy to finish.">
-            <a class="card-link" href="orders.html?cake=cd-peach">
-              <div class="card-media">
-                <img src="assets/img/cake-peach.jpg" width="900" height="900" loading="lazy"
-                     alt="Peach oolong chiffon cake with pale peach cream, white peach slices and tiny edible flowers.">
-                <span class="seats-badge">4 seats left</span>
-              </div>
-              <div class="card-body">
-                <p class="card-brand">Paper Crane · Chengdu</p>
-                <h3 class="card-title">Peach Oolong Chiffon</h3>
-                <p class="card-sub">Peach · 6-inch · serves 6</p>
-                <div class="card-price-row">
-                  <span class="price">¥45 <small>/ head</small></span>
-                  <span class="ring" role="img" aria-label="2 of 6 seats taken">
-                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                      <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
-                      <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
-                              stroke-dasharray="100.5" stroke-dashoffset="67" transform="rotate(-90 20 20)"></circle>
-                    </svg>
-                    <span class="ring-num">2/6</span>
-                  </span>
+          <!-- Card 5: Peach Oolong Chiffon -->
+          <article class="cake-card">
+            <details>
+              <summary class="card-link">
+                <div class="card-media">
+                  <img src="assets/img/cake-peach.jpg" width="900" height="900" loading="lazy"
+                       alt="Peach oolong chiffon cake with pale peach cream, white peach slices and tiny edible flowers.">
+                  <span class="seats-badge">4 seats left</span>
                 </div>
-                <ul class="card-meta">
-                  <li><span class="dot" aria-hidden="true"></span>Paper Crane · Chunxi Road · 2.0 km</li>
-                  <li><span class="dot" aria-hidden="true"></span>Fri 20:00–22:00 · cut-off 17:00</li>
-                  <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
-                </ul>
-                <div class="card-foot">
-                  <span>View details</span>
-                  <span class="arrow" aria-hidden="true">→</span>
+                <div class="card-body">
+                  <p class="card-brand">Paper Crane · Chengdu</p>
+                  <h3 class="card-title">Peach Oolong Chiffon</h3>
+                  <p class="card-sub">Peach · 6-inch · serves 6</p>
+                  <div class="card-price-row">
+                    <span class="price">¥45 <small>/ head</small></span>
+                    <span class="ring" role="img" aria-label="2 of 6 seats taken">
+                      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
+                        <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
+                                stroke-dasharray="100.5" stroke-dashoffset="67" transform="rotate(-90 20 20)"></circle>
+                      </svg>
+                      <span class="ring-num">2/6</span>
+                    </span>
+                  </div>
+                  <ul class="card-meta">
+                    <li><span class="dot" aria-hidden="true"></span>Paper Crane · Chunxi Road · 2.0 km</li>
+                    <li><span class="dot" aria-hidden="true"></span>Fri 20:00–22:00 · cut-off 17:00</li>
+                    <li><span class="dot" aria-hidden="true"></span>Takeaway allowed</li>
+                  </ul>
+                  <div class="card-foot">
+                    <span>View details</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </div>
                 </div>
+              </summary>
+
+              <div class="card-detail">
+                <p class="card-note">White peach compote folded into oolong chiffon. Very light, very easy to finish.</p>
+                <dl class="detail-list">
+                  <div><dt>Flavour</dt><dd>Peach · serves 6</dd></div>
+                  <div><dt>Allergens</dt><dd>Milk, egg, wheat</dd></div>
+                  <div><dt>Where</dt><dd>Paper Crane · Chunxi Road · 2.0 km</dd></div>
+                  <div><dt>When</dt><dd>Fri 20:00–22:00</dd></div>
+                  <div><dt>Cut-off time</dt><dd>Fri 17:00</dd></div>
+                  <div><dt>Takeaway</dt><dd>Allowed — boxes at the café</dd></div>
+                </dl>
+                <div class="aa-box">
+                  <div>
+                    <p class="eyebrow">AA split · 均摊</p>
+                    <p>¥268 whole cake ÷ 6 seats = ¥45 each. Drinks are separate.</p>
+                    <p class="seat-line">2/6 taken · 4 left</p>
+                  </div>
+                  <p class="aa-price">¥45<small>per head</small></p>
+                </div>
+                <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
               </div>
-            </a>
+            </details>
           </article>
 
-          <article class="cake-card"
-            data-id="cd-pistachio" data-city="Chengdu" data-flavour="Pistachio"
-            data-price="60" data-day="sun" data-takeaway="yes" data-seats="6" data-taken="5"
-            data-name="Pistachio Raspberry" data-brand="Kumo Bakehouse"
-            data-venue="Kumo · Jianshe Road" data-distance="1.2 km"
-            data-when="Sun 11:00–13:00" data-cutoff="Sun 08:30" data-whole="358"
-            data-allergens="Milk, egg, wheat, pistachio (tree nut)"
-            data-note="Pistachio cream and raspberry jam between the layers. Contains tree nuts.">
-            <a class="card-link" href="orders.html?cake=cd-pistachio">
-              <div class="card-media">
-                <img src="assets/img/cake-pistachio.jpg" width="900" height="900" loading="lazy"
-                     alt="Pistachio layer cake with pale green cream and fresh raspberries on top, one slice cut out.">
-                <span class="seats-badge">1 seat left</span>
-              </div>
-              <div class="card-body">
-                <p class="card-brand">Kumo Bakehouse · Chengdu</p>
-                <h3 class="card-title">Pistachio Raspberry</h3>
-                <p class="card-sub">Pistachio · 6-inch · serves 6</p>
-                <div class="card-price-row">
-                  <span class="price">¥60 <small>/ head</small></span>
-                  <span class="ring" role="img" aria-label="5 of 6 seats taken">
-                    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                      <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
-                      <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
-                              stroke-dasharray="100.5" stroke-dashoffset="16.8" transform="rotate(-90 20 20)"></circle>
-                    </svg>
-                    <span class="ring-num">5/6</span>
-                  </span>
+          <!-- Card 6: Pistachio Raspberry -->
+          <article class="cake-card">
+            <details>
+              <summary class="card-link">
+                <div class="card-media">
+                  <img src="assets/img/cake-pistachio.jpg" width="900" height="900" loading="lazy"
+                       alt="Pistachio layer cake with pale green cream and fresh raspberries on top, one slice cut out.">
+                  <span class="seats-badge">1 seat left</span>
                 </div>
-                <ul class="card-meta">
-                  <li><span class="dot" aria-hidden="true"></span>Kumo · Jianshe Road · 1.2 km</li>
-                  <li><span class="dot" aria-hidden="true"></span>Sun 11:00–13:00 · cut-off 08:30</li>
-                  <li><span class="dot" aria-hidden="true"></span>Takeaway allowed · contains nuts</li>
-                </ul>
-                <div class="card-foot">
-                  <span>View details</span>
-                  <span class="arrow" aria-hidden="true">→</span>
+                <div class="card-body">
+                  <p class="card-brand">Kumo Bakehouse · Chengdu</p>
+                  <h3 class="card-title">Pistachio Raspberry</h3>
+                  <p class="card-sub">Pistachio · 6-inch · serves 6</p>
+                  <div class="card-price-row">
+                    <span class="price">¥60 <small>/ head</small></span>
+                    <span class="ring" role="img" aria-label="5 of 6 seats taken">
+                      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <circle class="ring-track" cx="20" cy="20" r="16" fill="none" stroke-width="3"></circle>
+                        <circle class="ring-fill" cx="20" cy="20" r="16" fill="none" stroke-width="3"
+                                stroke-dasharray="100.5" stroke-dashoffset="16.8" transform="rotate(-90 20 20)"></circle>
+                      </svg>
+                      <span class="ring-num">5/6</span>
+                    </span>
+                  </div>
+                  <ul class="card-meta">
+                    <li><span class="dot" aria-hidden="true"></span>Kumo · Jianshe Road · 1.2 km</li>
+                    <li><span class="dot" aria-hidden="true"></span>Sun 11:00–13:00 · cut-off 08:30</li>
+                    <li><span class="dot" aria-hidden="true"></span>Takeaway allowed · contains nuts</li>
+                  </ul>
+                  <div class="card-foot">
+                    <span>View details</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </div>
                 </div>
+              </summary>
+
+              <div class="card-detail">
+                <p class="card-note">Pistachio cream and raspberry jam between the layers. Contains tree nuts.</p>
+                <dl class="detail-list">
+                  <div><dt>Flavour</dt><dd>Pistachio · serves 6</dd></div>
+                  <div><dt>Allergens</dt><dd>Milk, egg, wheat, pistachio (tree nut)</dd></div>
+                  <div><dt>Where</dt><dd>Kumo · Jianshe Road · 1.2 km</dd></div>
+                  <div><dt>When</dt><dd>Sun 11:00–13:00</dd></div>
+                  <div><dt>Cut-off time</dt><dd>Sun 08:30</dd></div>
+                  <div><dt>Takeaway</dt><dd>Allowed · nuts</dd></div>
+                </dl>
+                <div class="aa-box">
+                  <div>
+                    <p class="eyebrow">AA split · 均摊</p>
+                    <p>¥358 whole cake ÷ 6 seats = ¥60 each. Drinks are separate.</p>
+                    <p class="seat-line">5/6 taken · 1 left</p>
+                  </div>
+                  <p class="aa-price">¥60<small>per head</small></p>
+                </div>
+                <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
               </div>
-            </a>
+            </details>
           </article>
 
-</div><!-- /.cake-grid -->
+        </div><!-- /.cake-grid -->
       </div>
     </section>
 
@@ -510,68 +613,5 @@
     </div>
   </footer>
 
-  <!-- ===== Detail drawer ===== -->
-  <dialog class="drawer" id="detail-drawer" aria-labelledby="drawer-title">
-    <div class="drawer-inner">
-      <button class="drawer-close" type="button" data-close-drawer aria-label="Close details">
-        <span aria-hidden="true">✕</span>
-      </button>
-
-      <div class="drawer-media">
-        <img id="drawer-img" src="assets/img/cake-strawberry.jpg" width="900" height="900" alt="">
-        <span class="seats-badge" id="drawer-badge">2 seats left</span>
-      </div>
-
-      <div class="drawer-body">
-        <p class="card-brand" id="drawer-brand">Miette Pâtisserie · Chengdu</p>
-        <h2 id="drawer-title">Strawberry Cream Cloud</h2>
-        <p class="drawer-note" id="drawer-note">Vanilla chiffon, fresh cream and Chengdu strawberries, assembled the morning of the meet-up.</p>
-
-        <dl class="detail-list">
-          <div>
-            <dt>Flavour</dt>
-            <dd id="drawer-flavour">Strawberry · serves 6</dd>
-          </div>
-          <div>
-            <dt>Allergens</dt>
-            <dd id="drawer-allergens">Milk, egg, wheat</dd>
-          </div>
-          <div>
-            <dt>Where</dt>
-            <dd id="drawer-venue">Café Miette · Yulin · 0.4 km</dd>
-          </div>
-          <div>
-            <dt>When</dt>
-            <dd id="drawer-when">Sat 15:00–17:30</dd>
-          </div>
-          <div>
-            <dt>Cut-off time</dt>
-            <dd id="drawer-cutoff">Sat 12:00</dd>
-          </div>
-          <div>
-            <dt>Takeaway</dt>
-            <dd id="drawer-takeaway">Allowed — boxes at the café</dd>
-          </div>
-        </dl>
-
-        <div class="aa-box">
-          <div>
-            <p class="eyebrow">AA split · 均摊</p>
-            <p id="drawer-aa">¥298 whole cake ÷ 6 seats = ¥50 each. Drinks are separate.</p>
-            <p id="drawer-seats">4/6 taken · 2 left</p>
-          </div>
-          <p class="aa-price"><span id="drawer-perhead">¥50</span><small>per head</small></p>
-        </div>
-
-        <button class="link-btn" type="button" id="drawer-share">Share this list · <span lang="zh-CN">分享</span></button>
-
-        <p class="fine">No prepayment — you pay the café when the cake is cut. <span lang="zh-CN">不预付，切蛋糕时到店付款。</span></p>
-      </div>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="main.js" defer></script>
 </body>
 </html>

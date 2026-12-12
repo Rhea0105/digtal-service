@@ -15,7 +15,8 @@
      Home page — Cake-Killing Party
      Sections: header/navigation, hero, popular cake lists,
      three-step how it works, neighbourhood schedule, footer.
-     Browsing-only page: there is no booking or sign-up form here.
+     Browsing-only page: there is no booking or sign-up form here,
+     and the page uses plain HTML and CSS with no JavaScript.
      ============================================================ -->
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -104,15 +105,8 @@
         <div class="cake-grid">
 
           <!-- Card 1 -->
-          <article class="cake-card"
-            data-id="cd-strawberry" data-city="Chengdu" data-flavour="Strawberry"
-            data-price="50" data-day="sat" data-takeaway="yes" data-seats="6" data-taken="4"
-            data-name="Strawberry Cream Cloud" data-brand="Miette Pâtisserie"
-            data-venue="Café Miette · Yulin" data-distance="0.4 km"
-            data-when="Sat 15:00–17:30" data-cutoff="Sat 12:00" data-whole="298"
-            data-allergens="Milk, egg, wheat"
-            data-note="Vanilla chiffon, fresh cream and Chengdu strawberries, assembled the morning of the meet-up.">
-            <a class="card-link" href="orders.html?cake=cd-strawberry">
+          <article class="cake-card">
+            <a class="card-link" href="orders.html">
               <div class="card-media">
                 <img src="assets/img/cake-strawberry.jpg" width="900" height="900"
                      alt="Strawberry cream layer cake on a pale plate, decorated with strawberries and small pink flowers.">
@@ -147,15 +141,8 @@
           </article>
 
           <!-- Card 2 -->
-          <article class="cake-card"
-            data-id="cd-matcha" data-city="Chengdu" data-flavour="Matcha"
-            data-price="56" data-day="sun" data-takeaway="yes" data-seats="6" data-taken="5"
-            data-name="Uji Matcha Gateau" data-brand="Kumo Bakehouse"
-            data-venue="Kumo · Jianshe Road" data-distance="1.2 km"
-            data-when="Sun 14:00–16:00" data-cutoff="Sun 11:00" data-whole="336"
-            data-allergens="Milk, egg, wheat"
-            data-note="Ceremonial-grade matcha, lightly sweetened cream and a dusting of powder on top.">
-            <a class="card-link" href="orders.html?cake=cd-matcha">
+          <article class="cake-card">
+            <a class="card-link" href="orders.html">
               <div class="card-media">
                 <img src="assets/img/cake-matcha.jpg" width="900" height="900"
                      alt="Matcha gateau with pale green cream layers and a light dusting of matcha powder, on a cream plate.">
@@ -190,15 +177,8 @@
           </article>
 
           <!-- Card 3 -->
-          <article class="cake-card"
-            data-id="cd-taro" data-city="Chengdu" data-flavour="Taro"
-            data-price="43" data-day="sat" data-takeaway="no" data-seats="6" data-taken="3"
-            data-name="Taro Mille-Crêpe" data-brand="Paper Crane"
-            data-venue="Paper Crane · Chunxi Road" data-distance="2.0 km"
-            data-when="Sat 19:00–21:00" data-cutoff="Sat 16:00" data-whole="258"
-            data-allergens="Milk, egg, wheat"
-            data-note="Twenty thin crêpe layers with steamed taro cream. Dine-in only — it does not travel well.">
-            <a class="card-link" href="orders.html?cake=cd-taro">
+          <article class="cake-card">
+            <a class="card-link" href="orders.html">
               <div class="card-media">
                 <img src="assets/img/cake-taro.jpg" width="900" height="900"
                      alt="Taro mille-crêpe cake with many thin pale purple layers visible at the cut edge, on a cream plate.">
@@ -359,8 +339,5 @@
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="main.js" defer></script>
 </body>
 </html>

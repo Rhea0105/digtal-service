@@ -11,7 +11,7 @@ and meet at the café to cut the cake open together.
 | Page | File | What's on it |
 | --- | --- | --- |
 | Home | `Groupwork/index.html` | Hero, this week's popular lists, how it works, neighbourhood schedule |
-| Order Square | `Groupwork/orders.html` | Cake-card grid, summary `<table>`, detail drawer, past-gathering gallery |
+| Order Square | `Groupwork/orders.html` | Cake-card grid, expandable card details, summary `<table>`, past-gathering gallery |
 | About & Contact | `Groupwork/about-contact.html` | Story, stats, rules, FAQs, allergens note, email contact cards |
 
 ## Structure
@@ -19,17 +19,16 @@ and meet at the café to cut the cake open together.
 ```
 Groupwork/
 ├── index.html          # Home
-├── orders.html         # Order Square (cards + summary table + drawer)
+├── orders.html         # Order Square (cards + summary table + details panels)
 ├── about-contact.html  # About, rules, FAQs and contact
 ├── style.css           # Design tokens + all layout and table styles
-├── main.js             # Detail drawer, share-link copy, seat progress, toasts, image fade-in
 └── assets/img/         # Hero, café, six cakes and three past-gathering photos
 ```
 
 ## Run locally
 
-Open `Groupwork/index.html` in a browser. Nothing is built or compiled — plain HTML, CSS and
-vanilla JavaScript.
+Open `Groupwork/index.html` in a browser. Nothing is built or compiled — plain HTML and CSS,
+with no JavaScript.
 
 - Fonts load from a web font mirror, so an offline machine falls back to system serif/sans.
 - There is no backend and no saved sign-up data; the site is a browse-only prototype.
@@ -47,7 +46,7 @@ and a weekly subscribe form. For this prototype the following changes were made 
 
 1. **Removed all sign-up / booking submission.** The seat sign-up modal, the "open a cake list"
    form, the cancel-seat action and the `localStorage` sign-up storage were removed. The Order
-   Square only browses lists and opens a detail drawer; users check seats and price on the card.
+   Square only browses lists; users check seats and price on the card or its expanded details.
 2. **Removed the region / city selector.** No city dropdown, city switcher or city filter was
    built. Neighbourhood names (Yulin, Jianshe Road, Chunxi Road, Taikoo Li) appear as static
    information only; all lists are presented as Chengdu lists.
@@ -56,6 +55,9 @@ and a weekly subscribe form. For this prototype the following changes were made 
    contact email (`hello@cakekillingparty.com`) and opening hours instead.
 4. **Added a summary `<table>`.** The Order Square includes a semantic table that compares whole-cake
    price, per-head price, cut-off time and takeaway rule for the six lists, alongside the card grid.
+5. **Removed JavaScript.** The earlier detail drawer, copy-link button, toast message, seat-count
+   script and image fade-in were all replaced with native HTML/CSS: each card uses a `<details>`
+   panel for its details, counts are written as static text, and the page runs without any script.
 
 The repository root (`index.html`, `page2.html`, `page3.html` and their images) holds an earlier
 practice page and is not part of this assignment; the submitted site is the `Groupwork/` folder.

@@ -56,8 +56,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.no-scroll { overflow: hidden; }
-
 [hidden] { display: none !important; }
 
 img {
@@ -137,8 +135,6 @@ ul, ol { margin: 0; padding: 0; }
   color: var(--muted);
 }
 
-.small { font-size: 13px; color: var(--muted); }
-
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -200,8 +196,6 @@ ul, ol { margin: 0; padding: 0; }
   box-shadow: 0 6px 16px rgba(232, 106, 138, .22);
 }
 .btn-primary:hover:not(:disabled) { background: var(--pink-dark); }
-
-.btn-sm { padding: 10px 16px; font-size: 14px; }
 
 .btn .cn {
   font-size: 12px;
@@ -449,7 +443,9 @@ ul, ol { margin: 0; padding: 0; }
   border-color: var(--line-strong);
 }
 
-/* Whole card is one link; the visible content supplies the name. */
+/* The card body fills the card. On the home page it wraps an <a> that
+   jumps to the Order Square; on the Order Square it is a <summary> that
+   opens the <details> detail block — both work without JavaScript. */
 .card-link {
   display: flex;
   flex-direction: column;
@@ -457,6 +453,25 @@ ul, ol { margin: 0; padding: 0; }
   color: inherit;
 }
 .card-link:hover { text-decoration: none; }
+
+/* Native <details> reset: hide the default disclosure triangle and
+   let the card's own arrow mark the open/closed state. */
+details { flex: 1; }
+summary.card-link { cursor: pointer; list-style: none; }
+summary.card-link::-webkit-details-marker { display: none; }
+
+/* Detail block revealed when a card's <details> is open. */
+.card-detail {
+  padding: 4px 20px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.card-note { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+
+.seat-line { margin: 6px 0 0; font-size: 13px; color: var(--cocoa); }
+
+/* Rotate the card arrow when the detail block is open. */
+details[open] .card-foot .arrow { transform: rotate(90deg); }
 
 .card-media {
   position: relative;
@@ -581,16 +596,6 @@ ul, ol { margin: 0; padding: 0; }
 .card-foot .arrow { transition: transform .18s var(--ease); }
 .cake-card:hover .card-foot .arrow { transform: translateX(4px); }
 
-.card-tag {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--apricot);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--cocoa);
-}
-
 /* ---------- 11. Steps ---------- */
 .steps {
   list-style: none;
@@ -659,11 +664,6 @@ ul, ol { margin: 0; padding: 0; }
   transition: background-color .15s var(--ease);
 }
 .city-row:hover { background: rgba(243, 217, 198, .35); text-decoration: none; }
-
-.city-row.is-current {
-  background: rgba(243, 217, 198, .55);
-  box-shadow: inset 3px 0 0 var(--pink);
-}
 
 .city-name {
   font-family: var(--serif);
@@ -968,7 +968,7 @@ ul, ol { margin: 0; padding: 0; }
   max-width: 74ch;
 }
 
-/* ---------- 18. Forms ---------- */
+/* ---------- 18. Contact cards ---------- */
 .contact-grid {
   display: grid;
   grid-template-columns: 1.08fr .92fr;
@@ -991,23 +991,6 @@ ul, ol { margin: 0; padding: 0; }
 
 .form-card h3 { font-size: 20px; margin-bottom: 6px; }
 .form-card > p { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.form-grid .field--full { grid-column: 1 / -1; }
-
-.form-card .btn { margin-top: 18px; width: 100%; }
-
-.form-success {
-  padding: 26px 4px 8px;
-}
-
-.form-success .eyebrow { margin-bottom: 10px; }
-.form-success h3 { font-size: 21px; margin-bottom: 8px; }
-.form-success p { font-size: 14px; color: var(--muted); }
 
 .mini-list {
   list-style: none;
@@ -1035,26 +1018,6 @@ ul, ol { margin: 0; padding: 0; }
   border-radius: 50%;
   background: var(--pink);
 }
-
-.check {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.check input {
-  width: 18px;
-  height: 18px;
-  margin: 2px 0 0;
-  flex: 0 0 auto;
-  accent-color: var(--pink);
-}
-
-.check a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 19. Footer ---------- */
 .site-footer {
@@ -1121,83 +1084,9 @@ ul, ol { margin: 0; padding: 0; }
   color: rgba(255, 248, 240, .62);
 }
 
-/* ---------- 20. Dialogs: drawer & modal ---------- */
-dialog {
-  border: 0;
-  padding: 0;
-  color: var(--ink);
-  background: transparent;
-}
-
-dialog::backdrop {
-  background: rgba(36, 31, 28, .42);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  animation: fade-in .2s var(--ease);
-}
-
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-
-.drawer {
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(486px, 100%);
-  max-width: 100%;
-  height: 100dvh;
-  max-height: 100dvh;
-  margin: 0;
-  padding: 0;
-  background: var(--cream);
-  border-left: 1px solid var(--line);
-  box-shadow: -20px 0 60px rgba(36, 31, 28, .18);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.drawer[open] { animation: drawer-in .28s var(--ease); }
-
-@keyframes drawer-in {
-  from { transform: translateX(28px); opacity: .55; }
-  to { transform: translateX(0); opacity: 1; }
-}
-
-.drawer-inner { position: relative; padding-bottom: 34px; }
-
-.drawer-media { position: relative; }
-.drawer-media img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.drawer-close,
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: rgba(255, 248, 240, .96);
-  color: var(--cocoa);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color .15s var(--ease);
-}
-.drawer-close:hover,
-.modal-close:hover { background: var(--apricot); }
-
-.drawer-body { padding: 26px 28px 0; }
-
-.drawer-body .card-brand { margin-bottom: 6px; }
-.drawer-body h2 { font-size: 28px; line-height: 1.15; margin-bottom: 10px; }
-.drawer-note { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-
+/* ---------- 20. Card detail block ----------
+   The panel revealed when a card's <details> is open. These shared
+   styles cover the fact list, the AA split box and the fine print. */
 .detail-list { margin: 0; display: grid; }
 
 .detail-list > div {
@@ -1224,7 +1113,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  margin-top: 22px;
+  margin-top: 18px;
   padding: 18px 20px;
   background: var(--apricot);
   border-radius: var(--r-md);
@@ -1246,99 +1135,7 @@ dialog::backdrop {
 
 .fine { margin-top: 14px; font-size: 12px; color: var(--muted); }
 
-.drawer-actions {
-  display: grid;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-.status {
-  margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--cocoa);
-  min-height: 1.2em;
-}
-
-.link-btn {
-  margin-top: 10px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  font-size: 13px;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.link-btn:hover { color: var(--cocoa); }
-
-/* Modal */
-.modal {
-  width: min(520px, calc(100% - 32px));
-  max-height: calc(100dvh - 40px);
-  margin: auto;
-  background: var(--cream);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-md);
-  overflow-y: auto;
-}
-.modal[open] { animation: modal-in .22s var(--ease); }
-
-@keyframes modal-in {
-  from { transform: translateY(10px) scale(.985); opacity: .6; }
-  to { transform: none; opacity: 1; }
-}
-
-.modal-inner { position: relative; padding: 30px 30px 28px; }
-
-.modal-inner h2 { font-size: 26px; margin: 8px 0 6px; }
-.modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
-
-.modal-inner .field { margin-bottom: 14px; }
-.modal-inner .btn { width: 100%; margin-top: 8px; }
-
-.modal-price {
-  margin: 16px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.modal-price strong { color: var(--cocoa); font-weight: 600; }
-
-.modal-inner .modal-price + form { margin-top: 18px; }
-.modal-inner .modal-price + form .field:first-child { margin-top: 0; }
-
-.error {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border-radius: var(--r-sm);
-  background: #FBE3E9;
-  color: #8A2440;
-  font-size: 13px;
-}
-
-/* ---------- 21. Toast ---------- */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 26px;
-  z-index: 120;
-  max-width: calc(100% - 32px);
-  padding: 12px 20px;
-  border-radius: 999px;
-  background: var(--cocoa);
-  color: var(--cream);
-  font-size: 14px;
-  line-height: 1.4;
-  text-align: center;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
-  opacity: 0;
-  transform: translate(-50%, 12px);
-  pointer-events: none;
-  transition: opacity .2s var(--ease), transform .2s var(--ease);
-}
-.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-
-/* ---------- 22. Responsive ---------- */
+/* ---------- 21. Responsive ---------- */
 @media (max-width: 1000px) {
   .hero-grid,
   .about-grid { grid-template-columns: 1fr; }
@@ -1366,7 +1163,6 @@ dialog::backdrop {
   }
   .nav a { white-space: nowrap; font-size: 13px; }
 
-  .header-tools { margin-left: auto; }
   .brand-name { font-size: 17px; }
 }
 
@@ -1379,7 +1175,6 @@ dialog::backdrop {
 
   .gallery { grid-template-columns: 1fr; }
   .story-grid { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr 1fr; }
   .facts li:nth-child(2) { border-right: 0; }
   .facts li:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -1389,11 +1184,8 @@ dialog::backdrop {
   .wrap { padding: 0 18px; }
   .hero { padding-top: 28px; }
   .hero-actions .btn { width: 100%; }
-  .field { min-width: 100%; }
   .result-bar { margin-top: 28px; }
   .cake-grid { grid-template-columns: 1fr; }
-  .drawer-body { padding: 22px 20px 0; }
-  .modal-inner { padding: 26px 20px 24px; }
   .footer-grid { grid-template-columns: 1fr; gap: 26px; }
   .site-footer { padding-top: 48px; }
   .detail-list dd { max-width: 58%; }
